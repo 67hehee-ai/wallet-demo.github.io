@@ -1,196 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Trust Wallet Demo">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="application-name" content="Trust Wallet Demo">
-
-<title>Trust Wallet Demo</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#fff">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Trust Wallet Demo"><title>Trust Wallet Demo</title>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
 <style>
-:root{
-  --bg:#fff;--text:#191c1f;--muted:#737b88;--blue:#3375f6;--blue-soft:#edf4ff;
-  --green:#16a66a;--red:#e34d59;--line:#edf0f3;--chip:#f4f5f7;--card:#f7f8fa;
-}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;min-height:100%;font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",sans-serif;background:#eef1f4;color:var(--text)}
-body{display:flex;justify-content:center}
-button{font:inherit}
-.app{width:100%;max-width:430px;min-height:100dvh;background:var(--bg);position:relative;padding-bottom:83px;overflow:hidden}
-.status-space{height:max(8px,env(safe-area-inset-top))}
-.topbar{height:48px;padding:0 14px;display:grid;grid-template-columns:48px 1fr 48px;align-items:center}
-.topbar h1{font-size:16px;text-align:center;margin:0;font-weight:700;letter-spacing:-.25px}
-.iconbtn{border:0;background:transparent;width:38px;height:38px;border-radius:19px;display:grid;place-items:center;color:#373c44;font-size:17px}
-.iconbtn:active{background:#f3f5f7}.topbar .right{justify-self:end}
-.search-wrap{padding:4px 16px 11px}.search{height:38px;border-radius:12px;background:#f4f5f7;display:flex;align-items:center;gap:8px;padding:0 12px;color:#9aa1ac;font-size:13px}.search i{font-size:13px}
-.wallet-row{display:flex;align-items:center;justify-content:space-between;padding:2px 16px 0}.wallet-name{font-size:13px;font-weight:650;display:flex;align-items:center;gap:5px}.wallet-name i{font-size:9px;color:#707987}.wallet-tools{display:flex;gap:7px}.mini{border:0;background:#f4f5f7;width:31px;height:31px;border-radius:9px;display:grid;place-items:center;color:#5b6470;font-size:13px}
-.demo-note{padding:5px 16px 0;font-size:9px;line-height:1;color:#9097a2;letter-spacing:.02em}
-.balance{padding:8px 16px 2px}.balance-line{display:flex;align-items:center;gap:7px}.balance h2{font-size:31px;line-height:1.12;margin:0;font-weight:700;letter-spacing:-1.15px}.eye{border:0;background:transparent;color:#7d8590;font-size:12px;padding:4px}.portfolio-change{font-size:12px;font-weight:600;margin-top:6px}.portfolio-change.up{color:var(--green)}.portfolio-change.down{color:var(--red)}.feed-state{font-size:9px;color:#a0a6af;margin-top:5px}
-.actions{display:grid;grid-template-columns:repeat(4,1fr);padding:19px 13px 18px}.action{border:0;background:transparent;display:flex;align-items:center;flex-direction:column;gap:8px;font-size:11px;font-weight:600;color:#282d34}.action-circle{width:46px;height:46px;border-radius:50%;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;font-size:16px}.action:active .action-circle{transform:scale(.96)}
-.banner{margin:0 16px 13px;padding:12px 13px;background:#f6f8fb;border-radius:13px;display:flex;align-items:center;gap:11px}.banner-icon{width:34px;height:34px;border-radius:10px;background:#e9f1ff;color:#3978ef;display:grid;place-items:center}.banner-copy{flex:1}.banner-title{font-size:12px;font-weight:700}.banner-sub{font-size:10px;color:#858d99;margin-top:2px}.banner i:last-child{color:#9aa1aa;font-size:12px}
-.tabs{height:44px;display:flex;gap:27px;padding:0 16px;border-bottom:1px solid var(--line)}.tab{height:44px;display:flex;align-items:center;font-size:13px;font-weight:600;color:#89919c;position:relative}.tab.active{color:#1f2328}.tab.active:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:var(--blue)}
-.list{padding-top:2px}.token{min-height:68px;display:flex;align-items:center;padding:9px 16px}.token:active{background:#fafbfc}.logo{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;overflow:hidden;flex:0 0 40px;margin-right:12px;background:#f2f3f5}.logo img{width:100%;height:100%;object-fit:contain}.logo.xrp img{width:72%;height:72%}.coin{min-width:0;flex:1}.coin-name{font-size:14px;font-weight:600}.coin-meta{display:flex;align-items:center;gap:5px;margin-top:4px;font-size:10.5px;color:#858d98}.pct.up{color:var(--green)}.pct.down{color:var(--red)}.holding{text-align:right;margin-left:8px}.holding-top{font-size:13px;font-weight:600;white-space:nowrap}.holding-usd{font-size:10.5px;color:#858d98;margin-top:4px}
-.manage{height:46px;margin:6px 16px 18px;border-radius:13px;background:#f6f8fb;display:flex;align-items:center;justify-content:center;gap:7px;color:#3373df;font-size:12px;font-weight:600}
-.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:76px;background:rgba(255,255,255,.98);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 4px max(8px,env(safe-area-inset-bottom));z-index:20;backdrop-filter:blur(14px)}.nav{display:flex;align-items:center;flex-direction:column;gap:4px;font-size:9px;font-weight:600;color:#8b939e}.nav i{font-size:17px}.nav.active{color:var(--blue)}
-.modal{display:none;position:fixed;inset:0;background:rgba(16,20,26,.45);z-index:40;align-items:flex-end;justify-content:center}.sheet{width:100%;max-width:430px;background:white;border-radius:23px 23px 0 0;padding:10px 18px max(22px,env(safe-area-inset-bottom))}.grab{width:38px;height:4px;border-radius:4px;background:#d9dde2;margin:0 auto 17px}.sheet h3{font-size:19px;margin:0}.sheet p{font-size:12.5px;line-height:1.5;color:#747c88}.disclosure{font-size:11px;line-height:1.45;padding:11px 12px;border-radius:11px;background:#f6f8fb;color:#6d7580}.close{width:100%;height:48px;border:0;border-radius:13px;margin-top:14px;background:var(--blue);color:#fff;font-weight:700;font-size:14px}
-@media(max-width:360px){.balance h2{font-size:28px}.holding-top{font-size:12px}.token{padding-left:13px;padding-right:13px}.search-wrap,.wallet-row,.demo-note,.balance{padding-left:13px;padding-right:13px}}
-</style>
-</head>
-<body>
-<div class="app">
-  <div class="status-space"></div>
-  <header class="topbar">
-    <button class="iconbtn" aria-label="Settings"><i class="fa-solid fa-gear"></i></button>
-    <h1>Home</h1>
-    <button class="iconbtn right" aria-label="Notifications"><i class="fa-regular fa-bell"></i></button>
-  </header>
+:root{--b:#3375f6;--bs:#edf4ff;--t:#181b20;--m:#7b8491;--g:#16a66a;--r:#e34d59;--l:#edf0f3;--c:#f5f6f8}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;background:#eef1f4;color:var(--t);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif}button,input{font:inherit}.app{max-width:430px;min-height:100dvh;margin:auto;background:#fff;position:relative;padding-bottom:78px}.safe{height:max(8px,env(safe-area-inset-top))}.page{display:none}.page.active{display:block}.bar{height:50px;display:grid;grid-template-columns:48px 1fr 48px;align-items:center;padding:0 10px}.bar h1{font-size:17px;margin:0;text-align:center}.ib{border:0;background:transparent;width:40px;height:40px;border-radius:20px;font-size:17px}.bar .ib:last-child{justify-self:end}.search{margin:4px 16px 12px;height:40px;border-radius:12px;background:var(--c);display:flex;align-items:center;gap:8px;padding:0 12px;color:#99a0aa;font-size:13px}.demo{font-size:9px;color:#969da6;padding:0 16px 5px}.walletrow{display:flex;justify-content:space-between;align-items:center;padding:0 16px}.wname{font-size:13px;font-weight:700}.tools{display:flex;gap:7px}.mini{border:0;background:var(--c);width:32px;height:32px;border-radius:9px;color:#59616c}.balance{padding:10px 16px 2px}.balance h2{font-size:31px;letter-spacing:-1.1px;margin:0}.chg{font-size:12px;font-weight:650;margin-top:6px}.up{color:var(--g)!important}.down{color:var(--r)!important}.feed{font-size:9px;color:#9aa1aa;margin-top:5px}.actions{display:grid;grid-template-columns:repeat(4,1fr);padding:18px 12px}.action{border:0;background:transparent;font-size:11px;font-weight:650;display:flex;flex-direction:column;align-items:center;gap:8px}.circle{width:46px;height:46px;border-radius:50%;background:var(--bs);color:var(--b);display:grid;place-items:center;font-size:16px}.tabs{height:44px;display:flex;gap:28px;padding:0 16px;border-bottom:1px solid var(--l)}.tab{height:44px;display:flex;align-items:center;font-size:13px;font-weight:650;color:#89919c;position:relative}.tab.on{color:var(--t)}.tab.on:after{content:"";height:2px;background:var(--b);position:absolute;bottom:-1px;left:0;right:0}.token{min-height:69px;display:flex;align-items:center;padding:9px 16px;cursor:pointer}.token:active,.listrow:active{background:#fafbfc}.logo{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;overflow:hidden;margin-right:12px;background:#f2f3f5;flex:0 0 40px}.logo img{width:100%;height:100%;object-fit:contain}.logo.x img{width:72%;height:72%}.coin{flex:1}.name{font-size:14px;font-weight:650}.meta{display:flex;gap:6px;margin-top:4px;font-size:10.5px;color:#858d98}.hold{text-align:right}.holdtop{font-size:13px;font-weight:650}.usd{font-size:10.5px;color:#858d98;margin-top:4px}.bottom{position:fixed;z-index:20;bottom:0;left:50%;transform:translateX(-50%);max-width:430px;width:100%;height:76px;background:rgba(255,255,255,.97);border-top:1px solid var(--l);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 3px max(8px,env(safe-area-inset-bottom));backdrop-filter:blur(16px)}.nav{border:0;background:transparent;color:#8a929d;font-size:9px;font-weight:650;display:flex;flex-direction:column;align-items:center;gap:4px}.nav i{font-size:17px}.nav.on{color:var(--b)}
+/* generic inner pages */.section{padding:14px 16px}.title{font-size:26px;font-weight:750;letter-spacing:-.7px;margin:4px 0 3px}.subtitle{font-size:12px;color:var(--m);line-height:1.45}.card{background:#f7f8fa;border-radius:16px;padding:14px;margin-top:12px}.listrow{min-height:58px;display:flex;align-items:center;padding:8px 2px;border-bottom:1px solid #eceff2}.listrow:last-child{border-bottom:0}.ri{width:38px;height:38px;border-radius:12px;background:var(--bs);color:var(--b);display:grid;place-items:center;margin-right:11px}.rt{flex:1}.rt b{font-size:13px}.rt small{display:block;color:var(--m);font-size:10.5px;margin-top:3px}.chev{color:#a2a8b0}.swapbox{background:#f5f6f8;border-radius:16px;padding:14px;margin-top:12px}.label{font-size:11px;color:var(--m)}.amountrow{display:flex;align-items:center;margin-top:8px}.amountrow input{border:0;background:transparent;font-size:28px;font-weight:700;min-width:0;width:100%;outline:0}.pill{border:0;background:#fff;border-radius:20px;padding:8px 10px;font-weight:700;font-size:12px;white-space:nowrap}.swaparrow{width:38px;height:38px;border-radius:19px;background:#fff;border:4px solid #fff;box-shadow:0 0 0 1px #eee;display:grid;place-items:center;margin:-7px auto;position:relative;z-index:2;color:var(--b)}.primary{height:50px;width:100%;border:0;border-radius:14px;background:#315cff;color:#fff;font-size:14px;font-weight:750;margin-top:16px}.notice{font-size:10px;color:#7f8792;background:#f5f6f8;border-radius:12px;padding:10px;margin-top:12px}.chips{display:flex;gap:8px;overflow:auto;padding:12px 0}.chip{border:0;background:#f3f5f7;border-radius:20px;padding:8px 12px;font-size:11px;white-space:nowrap}.trend{display:flex;align-items:center;padding:10px 0;border-bottom:1px solid var(--l)}.trend img{width:36px;height:36px;border-radius:18px;margin-right:10px}.trend .num{width:26px;color:#8b929c;font-size:11px}.trend .tright{text-align:right;margin-left:auto}.switch{width:42px;height:25px;border-radius:13px;background:#dfe3e8;padding:2px;transition:.2s}.switch.on{background:var(--b)}.knob{width:21px;height:21px;background:#fff;border-radius:50%;transition:.2s}.switch.on .knob{transform:translateX(17px)}
+/* token detail */.detailhead{display:flex;align-items:center;padding:2px 16px 6px}.dlogo{width:42px;height:42px;border-radius:50%;overflow:hidden;margin-right:10px}.dlogo img{width:100%;height:100%;object-fit:contain}.dname{font-size:16px;font-weight:750}.dnet{font-size:11px;color:#8b929c;margin-top:2px}.dprice{margin-left:auto;text-align:right;font-size:18px;font-weight:750}.dchange{font-size:11px;margin-top:3px}.chartwrap{height:190px;padding:10px 10px 0}.chartwrap svg{width:100%;height:100%;overflow:visible}.chartline{fill:none;stroke:#27a374;stroke-width:2}.chartfill{fill:url(#fade)}.chartempty{height:100%;display:grid;place-items:center;color:#9aa1aa;font-size:12px}.tf{display:flex;justify-content:space-around;padding:6px 10px 14px}.tf button{border:0;background:transparent;color:#9aa1aa;font-size:11px;font-weight:650;padding:7px 10px;border-radius:16px}.tf button.on{background:#eef0f3;color:#24282e}.dbalance{padding:10px 16px;border-top:1px solid #f3f4f5}.dbrow{display:flex;justify-content:space-between;font-size:13px}.dbrow b{font-size:15px}.dactions{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 16px}.dact{height:46px;border:0;border-radius:23px;background:#f0f1f3;font-weight:700;color:#282c32}.summary{padding:12px 16px}.summary h3,.hist h3,.stats h3{font-size:15px;margin:0 0 10px}.summary p{font-size:12px;line-height:1.45;margin:0;color:#424850}.hist,.stats{padding:12px 16px}.historyempty{font-size:11px;color:#9299a3;background:#f7f8fa;padding:13px;border-radius:12px}.statrow{display:flex;justify-content:space-between;padding:7px 0;font-size:11px}.statrow span{color:#8b929c}.tradebar{position:sticky;bottom:76px;padding:8px 16px 12px;background:#fff}.trade{height:50px;border:0;width:100%;border-radius:25px;background:#392cff;color:#fff;font-weight:750}.back{justify-self:start}
+@media(min-width:431px){.app{box-shadow:0 0 40px #cfd4da}}
+</style></head>
+<body><div class="app"><div class="safe"></div>
+<section id="home" class="page active"><header class="bar"><button class="ib"><i class="fa-solid fa-gear"></i></button><h1>Home</h1><button class="ib"><i class="fa-regular fa-bell"></i></button></header><div class="search"><i class="fa-solid fa-magnifying-glass"></i>Search</div><div class="walletrow"><div class="wname">Main wallet <i class="fa-solid fa-chevron-down" style="font-size:9px"></i></div><div class="tools"><button class="mini"><i class="fa-regular fa-copy"></i></button><button class="mini"><i class="fa-solid fa-expand"></i></button><button class="mini"><i class="fa-solid fa-sliders"></i></button></div></div><div class="demo">Unofficial demo · simulated holdings · live public market data</div><div class="balance"><h2 id="total">$—</h2><div id="pchg" class="chg">Loading market…</div><div id="feed" class="feed">Quotes refresh every 15 seconds</div></div><div class="actions"><button class="action" onclick="demoAction('Send')"><span class="circle"><i class="fa-solid fa-arrow-up"></i></span>Send</button><button class="action" onclick="demoAction('Receive')"><span class="circle"><i class="fa-solid fa-arrow-down"></i></span>Receive</button><button class="action" onclick="showPage('swap')"><span class="circle"><i class="fa-solid fa-arrow-right-arrow-left"></i></span>Swap</button><button class="action" onclick="showPage('earn')"><span class="circle"><i class="fa-solid fa-sack-dollar"></i></span>Earn</button></div><div class="tabs"><div class="tab on">Crypto</div><div class="tab">NFTs</div></div><main id="tokens"></main></section>
 
-  <div class="search-wrap"><div class="search"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span></div></div>
+<section id="swap" class="page"><header class="bar"><span></span><h1>Swap</h1><button class="ib"><i class="fa-solid fa-clock-rotate-left"></i></button></header><div class="section"><div class="title">Swap</div><div class="subtitle">Preview token-to-token conversion using the same live quotes shown in the wallet.</div><div class="swapbox"><div class="label">You pay</div><div class="amountrow"><input id="swapIn" inputmode="decimal" value="100"><button id="fromPill" class="pill" onclick="cycleSwap('from')">USDT ▾</button></div><div id="fromUsd" class="label">$100.00</div></div><div class="swaparrow"><i class="fa-solid fa-arrow-down"></i></div><div class="swapbox"><div class="label">You receive</div><div class="amountrow"><input id="swapOut" readonly><button id="toPill" class="pill" onclick="cycleSwap('to')">SOL ▾</button></div><div id="toUsd" class="label">Live estimate</div></div><button class="primary" onclick="demoAction('Swap preview')">Preview swap</button><div class="notice">Demo only. No wallet is connected, no quote is executable, and no blockchain transaction will be created.</div></div></section>
 
-  <section class="wallet-row">
-    <div class="wallet-name">Main wallet <i class="fa-solid fa-chevron-down"></i></div>
-    <div class="wallet-tools">
-      <button class="mini" aria-label="Copy"><i class="fa-regular fa-copy"></i></button>
-      <button class="mini" aria-label="Scan"><i class="fa-solid fa-expand"></i></button>
-      <button class="mini" aria-label="Manage"><i class="fa-solid fa-sliders"></i></button>
-    </div>
-  </section>
-  <div class="demo-note">Unofficial demo · simulated holdings · live market quotes</div>
+<section id="earn" class="page"><header class="bar"><span></span><h1>Earn</h1><button class="ib"><i class="fa-solid fa-circle-info"></i></button></header><div class="section"><div class="title">Earn</div><div class="subtitle">Explore staking and yield categories. Trust Wallet currently supports native-token staking and stablecoin earning options; this demo does not connect to providers.</div><div class="card"><div class="listrow"><div class="ri"><i class="fa-solid fa-coins"></i></div><div class="rt"><b>Stablecoin Earn</b><small>Explore yield opportunities for assets such as USDT and USDC</small></div><i class="fa-solid fa-chevron-right chev"></i></div><div class="listrow"><div class="ri"><i class="fa-solid fa-layer-group"></i></div><div class="rt"><b>Native staking</b><small>Explore staking for supported proof-of-stake networks</small></div><i class="fa-solid fa-chevron-right chev"></i></div></div><h3 style="font-size:14px;margin-top:22px">Your eligible assets</h3><div id="earnAssets" class="card"></div><div class="notice">Rates and provider availability are intentionally not simulated. Use the real provider/app for executable earning products.</div></div></section>
 
-  <section class="balance">
-    <div class="balance-line"><h2 id="portfolioTotal">$515,211.16</h2><button class="eye" aria-label="Hide balance"><i class="fa-regular fa-eye"></i></button></div>
-    <div class="portfolio-change up" id="portfolioChange">Connecting to live market…</div>
-    <div class="feed-state" id="feedState">Connecting to market data…</div>
-  </section>
+<section id="discover" class="page"><header class="bar"><span></span><h1>Discover</h1><button class="ib"><i class="fa-solid fa-magnifying-glass"></i></button></header><div class="section"><div class="title">Discover</div><div class="subtitle">Explore Web3 and live market trends. Trust Wallet’s Discover/DApp experience includes DeFi, NFT marketplaces, games and other Web3 apps.</div><div class="chips"><button class="chip">Trending</button><button class="chip">DeFi</button><button class="chip">NFTs</button><button class="chip">Gaming</button><button class="chip">Latest</button></div><h3 style="font-size:14px">Trending tokens</h3><div id="trending" class="card"><div class="subtitle">Loading live trends…</div></div><h3 style="font-size:14px;margin-top:22px">Explore Web3</h3><div class="card"><div class="listrow"><div class="ri"><i class="fa-solid fa-chart-pie"></i></div><div class="rt"><b>DeFi</b><small>DEXs, lending and liquidity applications</small></div><i class="fa-solid fa-chevron-right chev"></i></div><div class="listrow"><div class="ri"><i class="fa-regular fa-image"></i></div><div class="rt"><b>NFT marketplaces</b><small>Browse digital collections and marketplaces</small></div><i class="fa-solid fa-chevron-right chev"></i></div><div class="listrow"><div class="ri"><i class="fa-solid fa-gamepad"></i></div><div class="rt"><b>Gaming</b><small>Explore blockchain games and experiences</small></div><i class="fa-solid fa-chevron-right chev"></i></div></div></div></section>
 
-  <section class="actions">
-    <button class="action" onclick="openDemo('Send')"><span class="action-circle"><i class="fa-solid fa-arrow-up"></i></span>Send</button>
-    <button class="action" onclick="openDemo('Receive')"><span class="action-circle"><i class="fa-solid fa-arrow-down"></i></span>Receive</button>
-    <button class="action" onclick="openDemo('Buy')"><span class="action-circle"><i class="fa-solid fa-credit-card"></i></span>Buy</button>
-    <button class="action" onclick="openDemo('Earn')"><span class="action-circle"><i class="fa-solid fa-sack-dollar"></i></span>Earn</button>
-  </section>
+<section id="settings" class="page"><header class="bar"><span></span><h1>Settings</h1><span></span></header><div class="section"><div class="title">Settings</div><div class="card"><div class="listrow"><div class="ri"><i class="fa-solid fa-wallet"></i></div><div class="rt"><b>Wallets</b><small>Main wallet · Demo holdings</small></div><i class="fa-solid fa-chevron-right chev"></i></div><div class="listrow"><div class="ri"><i class="fa-solid fa-shield-halved"></i></div><div class="rt"><b>Security</b><small>Passcode, biometrics and scanner controls</small></div><i class="fa-solid fa-chevron-right chev"></i></div><div class="listrow"><div class="ri"><i class="fa-regular fa-bell"></i></div><div class="rt"><b>Notifications</b><small>Price and activity notifications</small></div><div class="switch" onclick="this.classList.toggle('on')"><div class="knob"></div></div></div><div class="listrow"><div class="ri"><i class="fa-solid fa-globe"></i></div><div class="rt"><b>Currency</b><small>USD</small></div><i class="fa-solid fa-chevron-right chev"></i></div><div class="listrow"><div class="ri"><i class="fa-solid fa-moon"></i></div><div class="rt"><b>Appearance</b><small>System</small></div><i class="fa-solid fa-chevron-right chev"></i></div></div><div class="notice">This settings screen changes only local demo preferences. It does not alter a real Trust Wallet installation.</div></div></section>
 
-  <div class="banner"><div class="banner-icon"><i class="fa-solid fa-shield-halved"></i></div><div class="banner-copy"><div class="banner-title">Security Scanner</div><div class="banner-sub">Review wallet security recommendations</div></div><i class="fa-solid fa-chevron-right"></i></div>
+<section id="detail" class="page"><header class="bar"><button class="ib back" onclick="showPage('home')"><i class="fa-solid fa-chevron-left"></i></button><h1></h1><button class="ib"><i class="fa-regular fa-star"></i></button></header><div class="detailhead"><div class="dlogo"><img id="dicon"></div><div><div id="dname" class="dname"></div><div id="dnet" class="dnet"></div></div><div class="dprice"><div id="dprice">—</div><div id="dchange" class="dchange">—</div></div></div><div id="chart" class="chartwrap"><div class="chartempty">Loading real chart…</div></div><div class="tf"><button data-days="0.04">LIVE</button><button data-days="0.04">1m</button><button class="on" data-days="1">1H</button><button data-days="1">1D</button><button data-days="7">1W</button><button data-days="30">1M</button></div><div class="dbalance"><div class="dbrow"><span>Your balance</span><b id="dbusd">—</b></div><div class="dbrow" style="margin-top:5px"><span></span><span id="dbqty" style="color:#8d949e;font-size:11px"></span></div></div><div class="dactions"><button class="dact" onclick="demoAction('Send')"><i class="fa-solid fa-arrow-up-right-from-square"></i> &nbsp; Send</button><button class="dact" onclick="demoAction('Receive')"><i class="fa-solid fa-qrcode"></i> &nbsp; Receive</button></div><div class="summary"><h3>✦ AI Summary</h3><p id="summary"></p><button class="chip" style="margin-top:10px" onclick="demoAction('Ask AI')">Ask AI &nbsp;›</button></div><div class="hist"><h3>Recent history</h3><div class="historyempty">No blockchain history is fabricated in this demo.</div></div><div class="stats"><h3>Stats</h3><div class="statrow"><span>Market cap</span><b id="mcap">—</b></div><div class="statrow"><span>24h volume</span><b id="vol">—</b></div><div class="statrow"><span>24h high</span><b id="hi">—</b></div><div class="statrow"><span>24h low</span><b id="lo">—</b></div></div><div class="tradebar"><button class="trade" onclick="showPage('swap')"><i class="fa-solid fa-arrows-rotate"></i> &nbsp; Trade</button></div></section>
 
-  <div class="tabs"><div class="tab active">Crypto</div><div class="tab">NFTs</div></div>
-
-  <main class="list" id="tokenList">
-    <div class="token" data-id="tether"><div class="logo"><img src="https://cryptologos.cc/logos/tether-usdt-logo.png?v=040" alt="USDT"></div><div class="coin"><div class="coin-name">Tether USD</div><div class="coin-meta"><span class="price">$1.00</span><span class="pct up">+0.00%</span></div></div><div class="holding"><div class="holding-top">505,108.98 USDT</div><div class="holding-usd">$505,108.98</div></div></div>
-    <div class="token" data-id="solana"><div class="logo"><img src="https://cryptologos.cc/logos/solana-sol-logo.png?v=040" alt="SOL"></div><div class="coin"><div class="coin-name">Solana</div><div class="coin-meta"><span class="price">—</span><span class="pct">—</span></div></div><div class="holding"><div class="holding-top">28.4400 SOL</div><div class="holding-usd">—</div></div></div>
-    <div class="token" data-id="ripple"><div class="logo xrp"><img src="https://cdn.simpleicons.org/xrp/23292F" alt="XRP"></div><div class="coin"><div class="coin-name">XRP</div><div class="coin-meta"><span class="price">—</span><span class="pct">—</span></div></div><div class="holding"><div class="holding-top">815.5000 XRP</div><div class="holding-usd">—</div></div></div>
-    <div class="token" data-id="sui"><div class="logo"><img src="https://cryptologos.cc/logos/sui-sui-logo.png?v=040" alt="SUI"></div><div class="coin"><div class="coin-name">Sui</div><div class="coin-meta"><span class="price">—</span><span class="pct">—</span></div></div><div class="holding"><div class="holding-top">365.3500 SUI</div><div class="holding-usd">—</div></div></div>
-    <div class="token" data-id="ethereum"><div class="logo"><img src="https://cryptologos.cc/logos/ethereum-eth-logo.png?v=040" alt="ETH"></div><div class="coin"><div class="coin-name">Ethereum</div><div class="coin-meta"><span class="price">—</span><span class="pct">—</span></div></div><div class="holding"><div class="holding-top">0.1242 ETH</div><div class="holding-usd">—</div></div></div>
-  </main>
-
-  <div class="manage"><i class="fa-solid fa-sliders"></i> Manage crypto</div>
-
-  <nav class="bottom">
-    <div class="nav active"><i class="fa-solid fa-house"></i><span>Home</span></div>
-    <div class="nav"><i class="fa-solid fa-arrow-right-arrow-left"></i><span>Swap</span></div>
-    <div class="nav"><i class="fa-solid fa-chart-line"></i><span>Earn</span></div>
-    <div class="nav"><i class="fa-regular fa-compass"></i><span>Discover</span></div>
-    <div class="nav"><i class="fa-solid fa-gear"></i><span>Settings</span></div>
-  </nav>
-</div>
-
-<div class="modal" id="modal" onclick="if(event.target===this) closeDemo()">
-  <div class="sheet"><div class="grab"></div><h3 id="modalTitle">Demo</h3><p id="modalCopy"></p><div class="disclosure">This interface uses simulated holdings. No private keys are stored and no blockchain transaction is created.</div><button class="close" onclick="closeDemo()">Done</button></div>
-</div>
-
+<nav class="bottom"><button class="nav on" data-page="home" onclick="showPage('home')"><i class="fa-solid fa-house"></i>Home</button><button class="nav" data-page="swap" onclick="showPage('swap')"><i class="fa-solid fa-arrow-right-arrow-left"></i>Swap</button><button class="nav" data-page="earn" onclick="showPage('earn')"><i class="fa-solid fa-chart-line"></i>Earn</button><button class="nav" data-page="discover" onclick="showPage('discover')"><i class="fa-regular fa-compass"></i>Discover</button><button class="nav" data-page="settings" onclick="showPage('settings')"><i class="fa-solid fa-gear"></i>Settings</button></nav></div>
 <script>
-const ASSETS = {
-  tether:   { symbol:'USDT', qty:505108.98, product:null },
-  solana:   { symbol:'SOL',  qty:28.44, product:'SOL-USD' },
-  ripple:   { symbol:'XRP',  qty:815.5, product:'XRP-USD' },
-  sui:      { symbol:'SUI',  qty:365.35, product:'SUI-USD' },
-  ethereum: { symbol:'ETH',  qty:0.1242, product:'ETH-USD' }
-};
-
-const portfolioTotal = document.getElementById('portfolioTotal');
-const portfolioChange = document.getElementById('portfolioChange');
-const feedState = document.getElementById('feedState');
-
-const latest = {
-  tether: { usd:1, usd_24h_change:0, source:'USD peg' }
-};
-let lastGoodUpdate = null;
-let socket = null;
-let reconnectTimer = null;
-
-function money(n, max=2){
-  return Number(n).toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:max});
-}
-function priceText(n){
-  if(n >= 1000) return money(n,2);
-  if(n >= 1) return money(n,4);
-  return '$' + Number(n).toLocaleString('en-US',{minimumFractionDigits:4,maximumFractionDigits:6});
-}
-function pctText(n){ return `${n >= 0 ? '+' : ''}${Number(n).toFixed(2)}%`; }
-function flashValue(el, oldText, newText){
-  if(oldText && oldText !== newText){ el.animate([{opacity:.62},{opacity:1}],{duration:220,easing:'ease-out'}); }
-}
-function render(){
-  let totalNow = 0, total24hAgo = 0;
-  Object.entries(ASSETS).forEach(([id, asset]) => {
-    const row = document.querySelector(`.token[data-id="${id}"]`);
-    const quote = latest[id];
-    if(!row) return;
-    if(!quote || !Number.isFinite(quote.usd)){
-      row.querySelector('.price').textContent = 'Live quote…'; row.querySelector('.pct').textContent = '—'; row.querySelector('.holding-usd').textContent = '—'; return;
-    }
-    const p = Number(quote.usd), ch = Number(quote.usd_24h_change || 0), value = asset.qty * p;
-    const previousPrice = (1 + ch / 100) !== 0 ? p / (1 + ch / 100) : p;
-    totalNow += value; total24hAgo += asset.qty * previousPrice;
-    const priceEl = row.querySelector('.price'), newPrice = priceText(p); flashValue(priceEl, priceEl.textContent, newPrice); priceEl.textContent = newPrice;
-    const pct = row.querySelector('.pct'); pct.textContent = pctText(ch); pct.className = `pct ${ch >= 0 ? 'up' : 'down'}`;
-    const holdingEl = row.querySelector('.holding-usd'), newHolding = money(value); flashValue(holdingEl, holdingEl.textContent, newHolding); holdingEl.textContent = newHolding;
-  });
-  if(totalNow > 0){
-    const oldTotal = portfolioTotal.textContent, newTotal = money(totalNow); flashValue(portfolioTotal, oldTotal, newTotal); portfolioTotal.textContent = newTotal;
-    const delta = totalNow - total24hAgo, deltaPct = total24hAgo ? (delta / total24hAgo) * 100 : 0;
-    portfolioChange.textContent = `${delta >= 0 ? '+' : '-'}${money(Math.abs(delta))} (${pctText(deltaPct)})`;
-    portfolioChange.className = `portfolio-change ${delta >= 0 ? 'up' : 'down'}`;
-  }
-}
-function applyTicker(productId, priceRaw, openRaw){
-  const entry = Object.entries(ASSETS).find(([,a]) => a.product === productId); if(!entry) return false;
-  const [id] = entry, price = Number(priceRaw), open24 = Number(openRaw);
-  if(!Number.isFinite(price) || price <= 0 || !Number.isFinite(open24) || open24 <= 0) return false;
-  latest[id] = {usd:price, usd_24h_change:((price-open24)/open24)*100, source:'Coinbase'};
-  lastGoodUpdate = new Date(); render(); feedState.textContent = `Live prices · ${lastGoodUpdate.toLocaleTimeString([], {hour:'numeric',minute:'2-digit',second:'2-digit'})}`; return true;
-}
-function connectCoinbase(){
-  if(reconnectTimer){clearTimeout(reconnectTimer);reconnectTimer=null;} if(socket){try{socket.close();}catch(_){}}
-  try{
-    socket = new WebSocket('wss://ws-feed.exchange.coinbase.com');
-    socket.onopen = () => { socket.send(JSON.stringify({type:'subscribe',product_ids:Object.values(ASSETS).map(a=>a.product).filter(Boolean),channels:['ticker']})); feedState.textContent='Live market connected'; };
-    socket.onmessage = event => { try{ const m=JSON.parse(event.data); if(m.type==='ticker'&&m.product_id&&m.price&&m.open_24h){applyTicker(m.product_id,m.price,m.open_24h);} }catch(err){console.warn(err);} };
-    socket.onerror = () => {try{socket.close();}catch(_){}};
-    socket.onclose = () => {feedState.textContent='Live stream reconnecting…'; reconnectTimer=setTimeout(connectCoinbase,3500);};
-  }catch(err){reconnectTimer=setTimeout(connectCoinbase,3500);}
-}
-async function refreshStats(){
-  const assets=Object.values(ASSETS).filter(a=>a.product); let hits=0;
-  await Promise.all(assets.map(async asset=>{try{const r=await fetch(`https://api.exchange.coinbase.com/products/${asset.product}/stats?_=${Date.now()}`,{cache:'no-store',headers:{Accept:'application/json'}}); if(!r.ok) throw new Error(`HTTP ${r.status}`); const d=await r.json(); if(applyTicker(asset.product,d.last,d.open)) hits++;}catch(err){console.warn(err);}}));
-  if(hits<assets.length){try{const ids='solana,ripple,sui,ethereum'; const r=await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd&include_24hr_change=true&include_last_updated_at=true&_=${Date.now()}`,{cache:'no-store'}); if(r.ok){const d=await r.json(); for(const id of ids.split(',')){const q=d[id]; if(q&&Number.isFinite(Number(q.usd))){latest[id]={usd:Number(q.usd),usd_24h_change:Number(q.usd_24h_change||0),source:'CoinGecko'};}} lastGoodUpdate=new Date(); render(); feedState.textContent=`Live public market data · ${lastGoodUpdate.toLocaleTimeString([], {hour:'numeric',minute:'2-digit',second:'2-digit'})}`;}}catch(err){console.warn(err);}}
-}
-render(); refreshStats(); connectCoinbase(); setInterval(refreshStats,5000);
-const modal=document.getElementById('modal'), modalTitle=document.getElementById('modalTitle'), modalCopy=document.getElementById('modalCopy');
-function openDemo(action){modalTitle.textContent=action; modalCopy.textContent=`${action} is disabled in this demo. The portfolio values are simulated holdings multiplied by live public market prices.`; modal.style.display='flex';}
-function closeDemo(){modal.style.display='none'}
-</script>
-<script>
-if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(console.warn); }); }
-</script>
-</body>
-</html>
+const A={tether:{sym:'USDT',name:'Tether USD',qty:505108.98,net:'Ethereum',icon:'https://cryptologos.cc/logos/tether-usdt-logo.png?v=040',desc:'Tether (USDT) is a dollar-pegged stablecoin designed to track the value of the U.S. dollar and is widely used for trading, payments and transfers.'},solana:{sym:'SOL',name:'Solana',qty:28.44,net:'Solana',icon:'https://cryptologos.cc/logos/solana-sol-logo.png?v=040',desc:'Solana is a high-performance blockchain network designed for fast, low-cost transactions and decentralized applications.'},ripple:{sym:'XRP',name:'XRP',qty:815.5,net:'XRP Ledger',icon:'https://cdn.simpleicons.org/xrp/23292F',desc:'XRP is the native digital asset of the XRP Ledger, a blockchain designed for fast settlement and payments.'},sui:{sym:'SUI',name:'Sui',qty:365.35,net:'Sui',icon:'https://cryptologos.cc/logos/sui-sui-logo.png?v=040',desc:'Sui is the native token of the Sui network, a Layer 1 blockchain designed for scalable applications and digital assets.'},ethereum:{sym:'ETH',name:'Ethereum',qty:.1242,net:'Ethereum',icon:'https://cryptologos.cc/logos/ethereum-eth-logo.png?v=040',desc:'Ether (ETH) is the native asset of Ethereum, used for transaction fees, staking and activity across Ethereum applications.'}};
+let Q={},selected='tether',from='tether',to='solana';
+const fmt=n=>Number(n).toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2});const pp=n=>n>=1000?fmt(n):n>=1?'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:4}):'$'+n.toLocaleString('en-US',{minimumFractionDigits:4,maximumFractionDigits:6});const pc=n=>(n>=0?'+':'')+Number(n).toFixed(2)+'%';
+function showPage(id){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('on',x.dataset.page===id));window.scrollTo(0,0);if(id==='discover')loadTrending();if(id==='swap')calcSwap()}
+function demoAction(a){alert(a+' is a demo-only interaction. No real wallet or blockchain transaction is connected.')}
+function render(){let now=0,old=0,html='';for(const[id,a]of Object.entries(A)){let q=Q[id],p=q?.current_price||1,ch=q?.price_change_percentage_24h||0,v=a.qty*p;now+=v;old+=a.qty*(p/(1+ch/100));html+=`<div class="token" onclick="openDetail('${id}')"><div class="logo ${id==='ripple'?'x':''}"><img src="${a.icon}"></div><div class="coin"><div class="name">${a.name}</div><div class="meta"><span>${pp(p)}</span><span class="${ch>=0?'up':'down'}">${pc(ch)}</span></div></div><div class="hold"><div class="holdtop">${a.qty.toLocaleString('en-US',{maximumFractionDigits:4})} ${a.sym}</div><div class="usd">${fmt(v)}</div></div></div>`}document.getElementById('tokens').innerHTML=html;document.getElementById('total').textContent=fmt(now);let d=now-old,pct=old?d/old*100:0,el=document.getElementById('pchg');el.textContent=`${d>=0?'+':'-'}${fmt(Math.abs(d))} (${pc(pct)})`;el.className='chg '+(d>=0?'up':'down');document.getElementById('feed').textContent='Live public data · refreshes every 15 seconds';renderEarn();calcSwap()}
+async function quotes(){try{let ids=Object.keys(A).join(',');let r=await fetch(`https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${ids}&price_change_percentage=24h&_=${Date.now()}`,{cache:'no-store'});if(!r.ok)throw 0;let d=await r.json();d.forEach(x=>Q[x.id]=x);render();if(document.getElementById('detail').classList.contains('active'))fillDetail(selected)}catch(e){document.getElementById('feed').textContent='Market feed retrying…'}}quotes();setInterval(quotes,15000);
+function renderEarn(){let box=document.getElementById('earnAssets');if(!box)return;box.innerHTML=Object.entries(A).map(([id,a])=>`<div class="listrow" onclick="openDetail('${id}')"><div class="logo" style="width:34px;height:34px;flex-basis:34px"><img src="${a.icon}"></div><div class="rt"><b>${a.name}</b><small>${a.qty.toLocaleString()} ${a.sym} · ${fmt(a.qty*(Q[id]?.current_price||1))}</small></div><i class="fa-solid fa-chevron-right chev"></i></div>`).join('')}
+function cycleSwap(which){let ids=Object.keys(A),cur=which==='from'?from:to,i=(ids.indexOf(cur)+1)%ids.length;if(which==='from'){from=ids[i];if(from===to)to=ids[(i+1)%ids.length]}else{to=ids[i];if(to===from)to=ids[(i+1)%ids.length]}document.getElementById('fromPill').textContent=A[from].sym+' ▾';document.getElementById('toPill').textContent=A[to].sym+' ▾';calcSwap()}
+function calcSwap(){let amt=Number(document.getElementById('swapIn')?.value||0),fp=Q[from]?.current_price||1,tp=Q[to]?.current_price||1;if(document.getElementById('swapOut')){document.getElementById('swapOut').value=(amt*fp/tp).toFixed(6);document.getElementById('fromUsd').textContent=fmt(amt*fp);document.getElementById('toUsd').textContent='≈ '+fmt(amt*fp)+' at current public price'}}document.addEventListener('input',e=>{if(e.target.id==='swapIn')calcSwap()});
+async function loadTrending(){let el=document.getElementById('trending');try{let r=await fetch('https://api.coingecko.com/api/v3/search/trending',{cache:'no-store'}),d=await r.json();el.innerHTML=d.coins.slice(0,7).map((x,i)=>{let c=x.item,p=c.data?.price,chg=c.data?.price_change_percentage_24h?.usd;return `<div class="trend"><div class="num">${i+1}</div><img src="${c.small}"><div><div class="name">${c.name}</div><div class="meta">${c.symbol}</div></div><div class="tright"><div class="name">${typeof p==='number'?pp(p):'—'}</div><div class="meta ${chg>=0?'up':'down'}">${Number.isFinite(chg)?pc(chg):''}</div></div></div>`}).join('')}catch(e){el.innerHTML='<div class="subtitle">Live trending data is temporarily unavailable.</div>'}}
+function openDetail(id){selected=id;fillDetail(id);showPage('detail');loadChart(1)}
+function fillDetail(id){let a=A[id],q=Q[id]||{},p=q.current_price||1,ch=q.price_change_percentage_24h||0;document.getElementById('dicon').src=a.icon;document.getElementById('dname').textContent=a.sym;document.getElementById('dnet').textContent=a.net;document.getElementById('dprice').textContent=pp(p);let dc=document.getElementById('dchange');dc.textContent=pc(ch);dc.className='dchange '+(ch>=0?'up':'down');document.getElementById('dbusd').textContent=fmt(a.qty*p);document.getElementById('dbqty').textContent=a.qty.toLocaleString('en-US',{maximumFractionDigits:6})+' '+a.sym;document.getElementById('summary').textContent=a.desc;document.getElementById('mcap').textContent=q.market_cap?fmt(q.market_cap):'—';document.getElementById('vol').textContent=q.total_volume?fmt(q.total_volume):'—';document.getElementById('hi').textContent=q.high_24h?pp(q.high_24h):'—';document.getElementById('lo').textContent=q.low_24h?pp(q.low_24h):'—'}
+async function loadChart(days){let box=document.getElementById('chart');box.innerHTML='<div class="chartempty">Loading real chart…</div>';try{let r=await fetch(`https://api.coingecko.com/api/v3/coins/${selected}/market_chart?vs_currency=usd&days=${days}&_=${Date.now()}`,{cache:'no-store'});if(!r.ok)throw 0;let d=await r.json(),pts=d.prices;if(!pts?.length)throw 0;let vals=pts.map(x=>x[1]),mn=Math.min(...vals),mx=Math.max(...vals),w=400,h=170,pad=8,den=mx-mn||1,path=vals.map((v,i)=>`${i?'L':'M'} ${(pad+i*(w-2*pad)/(vals.length-1)).toFixed(1)} ${(pad+(mx-v)*(h-2*pad)/den).toFixed(1)}`).join(' '),last=path.match(/([0-9.]+) ([0-9.]+)$/);box.innerHTML=`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27a374" stop-opacity=".14"/><stop offset="1" stop-color="#27a374" stop-opacity="0"/></linearGradient></defs><path class="chartfill" d="${path} L ${w-pad} ${h} L ${pad} ${h} Z"/><path class="chartline" d="${path}"/><circle cx="${last?last[1]:w-pad}" cy="${last?last[2]:h/2}" r="4" fill="#27a374"/></svg>`}catch(e){box.innerHTML='<div class="chartempty">Real chart data is temporarily unavailable.</div>'}}
+document.querySelectorAll('.tf button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tf button').forEach(x=>x.classList.remove('on'));b.classList.add('on');loadChart(Number(b.dataset.days))});
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
